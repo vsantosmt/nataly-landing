@@ -6,6 +6,13 @@ services:
     image: nataly-site:latest
     container_name: nataly-site
     restart: unless-stopped
-    # Escuta só em localhost: quem expõe o site é o Nginx do host
+    # Escuta só em localhost para checagem local; o acesso público passa pelo Caddy
     ports:
       - "127.0.0.1:8081:80"
+    # Mesma rede do Caddy, para ele alcançar o container pelo nome "nataly-site"
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
