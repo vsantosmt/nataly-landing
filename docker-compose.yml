@@ -1,0 +1,11 @@
+name: nataly-site
+
+services:
+  nataly-site:
+    build: .
+    image: nataly-site:latest
+    container_name: nataly-site
+    restart: unless-stopped
+    # Escuta só em localhost: quem expõe o site é o Nginx do host
+    ports:
+      - "127.0.0.1:8081:80"

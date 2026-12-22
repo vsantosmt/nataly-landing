@@ -225,6 +225,16 @@ arquivo, incluindo o botão flutuante e o rodapé.
 
 ---
 
+## Deploy automático (GitHub Actions)
+
+Cada `push` na branch `main` atualiza o site no servidor. O workflow está em
+`.github/workflows/deploy.yml` e roda em um **runner self-hosted** instalado no próprio
+servidor, então não usa Docker Hub nem credenciais no GitHub.
+
+Etapas: checkout → `docker compose up -d --build` → verificação em `127.0.0.1:8081` → limpeza de imagens antigas.
+
+Para rodar manualmente: aba **Actions** → **deploy** → **Run workflow**.
+
 ## Checklist antes de publicar
 
 - [ ] Substituir os **depoimentos de exemplo** por depoimentos reais, com autorização das clientes.
