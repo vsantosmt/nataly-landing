@@ -27,15 +27,7 @@ jobs:
       - name: Build and deploy
         run: docker compose up -d --build --remove-orphans
 
-      # 3. Rotas do Caddy: valida o Caddyfile versionado antes de aplicar, depois recarrega
-      - name: Apply Caddy routes
-        run: |
-          docker cp infra/Caddyfile caddy:/tmp/Caddyfile.new
-          docker exec caddy caddy validate --config /tmp/Caddyfile.new
-          docker exec caddy cp /tmp/Caddyfile.new /etc/caddy/Caddyfile
-          docker exec caddy caddy reload --config /etc/caddy/Caddyfile
-
-      # 4. Verificação: o site precisa responder antes de dar a implantação como concluída
+      # 3. Verificação: o site precisa responder antes de dar a implantação como concluída
       - name: Health check
         run: |
           for i in 1 2 3 4 5 6; do
@@ -50,7 +42,7 @@ jobs:
           docker compose logs --tail=50
           exit 1
 
-      # 5. Limpeza de imagens antigas, para não encher o disco do servidor
+      # 4. Limpeza de imagens antigas, para não encher o disco do servidor
       - name: Prune old images
         if: always()
         run: docker image prune -f
