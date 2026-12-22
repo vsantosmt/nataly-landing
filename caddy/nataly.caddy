@@ -1,0 +1,4 @@
+# Rota da landing da Nataly. Publicada pelo workflow deploy em /srv/caddy/sites/.
+nataly.vgsenterprise.world {
+	reverse_proxy nataly-site:80
+}
